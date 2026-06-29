@@ -1,0 +1,38 @@
+# ── llama-cpp-python (You can run this specific model in Ollama using the following command: ollama run llama2:7b-chat-q4_K_M || Ollama - an open-source tool designed to run large language models (LLMs) locally on a user's machine (laptop, desktop, or server) ) ──────────────────────
+# llama-cpp-python>=0.2.0       # Not used now as switched to Groq's ChatGroq, which is more performant and easier to set up. Keep this commented out in case you want to switch back to llama-cpp-python in the future.
+
+
+# ── LangChain (split packages — mandatory since v0.1) ──────────────────────
+langchain>=0.2.0
+langchain-community>=0.2.0        # FAISS, Chroma, WebBaseLoader, RetrievalQA
+langchain-huggingface>=0.0.3      # HuggingFaceEmbeddings
+
+# ── LLM provider (Groq) ────────────────────────────────────────────────────
+langchain-groq>=0.1.9             # ChatGroq
+
+# ── Embeddings & vector store ──────────────────────────────────────────────
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4
+
+# ── ML framework (required by sentence-transformers) ───────────────────────
+torch>=2.0.0
+transformers>=4.40.0
+
+# ── Document loading ───────────────────────────────────────────────────────
+pypdf>=3.10.0                     # PyPDFLoader
+unstructured>=0.10.0              # UnstructuredFileLoader
+beautifulsoup4>=4.12.0            # WebBaseLoader HTML parsing
+requests>=2.31.0                  # PDF-from-URL download in document_loader.py
+
+# ── Wikipedia fallback ─────────────────────────────────────────────────────
+# wikipedia>=1.4.0
+wikipedia-api>=0.7.1
+
+# ── UI ─────────────────────────────────────────────────────────────────────
+gradio>=4.0.0
+
+# ── Config & utilities ─────────────────────────────────────────────────────
+python-dotenv>=1.0.0              # load_dotenv in config.py
+pyyaml>=6.0                       # config.yaml parsing
+tiktoken>=0.5.0                   # token counting used by LangChain splitters
+huggingface-hub>=0.20.0           # model downloads if needed

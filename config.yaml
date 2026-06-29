@@ -1,0 +1,5 @@
+model: "models/llama-3-8b.Q4_K_M.gguf"
+embeddings: "sentence-transformers/all-mpnet-base-v2"
+chunk_size: 512
+vector_db: "faiss"  # or "chroma"
+data_dir: "data/"
